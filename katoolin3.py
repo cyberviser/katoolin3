@@ -30,7 +30,7 @@ import os
 from collections import namedtuple
 from math import ceil
 import platform
-import shlex
+import subprocess
 import textwrap
 
 try:
@@ -846,10 +846,11 @@ class APTManager:
 
         I haven't found a solution with the APT-API.
         """
-        key = shlex.quote(key)
-
         if key:
-            os.system("apt search -qq {};".format(key))
+            subprocess.run(
+                ["apt", "search", "-qq", key],
+                check=False,
+            )
 
 def detect_arch(default=""):
     """
